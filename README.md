@@ -1,44 +1,64 @@
-# 📊 Sales & Product Analytics – Real-World SQL Project
+<div align="center">
 
-## 📌 Project Overview
+# 🛒 Sales & Product Analytics
+### *From raw sales data to business decisions, using SQL*
 
-This project focuses on performing end-to-end Sales and Product Analytics using SQL to extract meaningful business insights from sales data.
+![SQL](https://img.shields.io/badge/SQL-025E8C?style=flat-square)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![DBeaver](https://img.shields.io/badge/DBeaver-382923?style=flat-square&logo=dbeaver&logoColor=white)
 
-The project covers revenue trends, order performance, customer and dealer analysis, product performance, promotions, returns, sales representatives, regional analysis, and KPI reporting.
+[🎯 Questions](#-business-questions) • [🗺️ Roadmap](#️-analysis-roadmap) • [🧠 SQL Skills](#-sql-skills-used) • [📂 Files](#-project-files)
 
-The objective is to transform raw sales data into actionable insights that support data-driven business decisions.
-
----
-
-## 🎯 Project Objectives
-
-- Analyze overall sales and revenue performance.
-- Identify sales trends and patterns.
-- Evaluate order performance and order status.
-- Analyze customer and dealer purchasing behavior.
-- Measure product and category performance.
-- Evaluate promotional performance and product returns.
-- Analyze sales representative and regional performance.
-- Develop KPI views for business reporting.
+</div>
 
 ---
 
-## 🛠️ Tools & Technologies
+## 👋 About This Project
 
-- **SQL** – Data querying and analysis
-- **PostgreSQL** – Database management
-- **DBeaver** – SQL development environment
-- **GitHub** – Project version control and portfolio
+An end-to-end SQL analysis covering **revenue, orders, customers, dealers, products, promotions, returns, sales representatives, regions and KPIs**.
 
----
+> 💡 **Mission:** Turn raw sales data into actionable insights for data-driven decisions.
 
-## 📂 Project Structure
+## ❓ Business Questions
+
+| Area | Question explored |
+|---|---|
+| 💰 Revenue | How are sales trending over time? |
+| 📦 Orders | How many orders are completed or cancelled? |
+| 🤝 Customers & Dealers | How do they buy? |
+| 🏆 Products | Which products and categories perform best? |
+| 🎁 Promotions & Returns | Do promotions work, and what gets returned? |
+| 🌍 Sales Team | How do representatives and regions perform? |
+| 📊 KPIs | What should the business track? |
+
+## 🗺️ Analysis Roadmap
+
+```mermaid
+flowchart TD
+    A[💰 FR01 Sales and Revenue] --> B[📦 FR02 Order Funnel]
+    B --> C[🤝 FR03 Customers and Dealers]
+    C --> D[🔩 FR04 Parts and Categories]
+    D --> E[🎁 FR05 Promotions and Returns]
+    E --> F[🌍 FR06 Sales Performance]
+    F --> G[📊 FR07 KPI Views]
+```
+
+## 🧠 SQL Skills Used
+
+| Level | Concepts |
+|---|---|
+| 🟢 Basics | SELECT, DISTINCT, WHERE, ORDER BY |
+| 🟡 Intermediate | GROUP BY, HAVING, aggregates, JOINs, CASE |
+| 🔴 Advanced | Subqueries, CTEs, window functions, views |
+
+## 📂 Project Files
+
+<details>
+<summary><b>👉 Click to see the folder structure</b></summary>
 
 ```text
 Data-Analytics-Real-world-Project/
-│
 ├── SalesAnalysis/
-│   │
 │   ├── 01_Development/
 │   │   ├── FR01_Sales_and_Revenue/
 │   │   ├── FR02_Order_Performance_funnel/
@@ -47,7 +67,6 @@ Data-Analytics-Real-world-Project/
 │   │   ├── FR05_Promotions_and_Returns/
 │   │   ├── FR06_Sales_Performance/
 │   │   └── FR07_KPI_View_Layers/
-│   │
 │   └── 02_Delivery/
 │       ├── FR1_Revenue_Trend.sql
 │       ├── FR2_Sales_Order_Performance.sql
@@ -57,85 +76,36 @@ Data-Analytics-Real-world-Project/
 │       ├── FR6_Sales_Rep_Regions_Warehouse.sql
 │       ├── FR7_Sales_KPI_View_Layers.sql
 │       └── Findings.md
-│
 └── Non-Functional Requirements.sql
 ```
 
----
+</details>
 
-## 📈 Business Analysis Modules
+## 📁 Deliverables
 
-| Module | Analysis |
-|---|---|
-| FR01 | Sales & Revenue Analysis |
-| FR02 | Order Performance Funnel |
-| FR03 | Customer & Dealer Analysis |
-| FR04 | Parts & Categories Analysis |
-| FR05 | Promotions & Returns Analysis |
-| FR06 | Sales Representative & Regional Analysis |
-| FR07 | KPI View Layers |
+✅ SQL development scripts
+✅ Final analysis queries
+✅ Business findings
+✅ KPI reporting queries
+✅ Non-functional requirements documentation
 
----
+📄 **Results and numbers:** see `Findings.md` in the `02_Delivery` folder.
 
-## 💡 Key SQL Concepts
+## 🚀 Outcome
 
-- SELECT and DISTINCT
-- WHERE and ORDER BY
-- GROUP BY and HAVING
-- Aggregate Functions
-- JOIN Operations
-- Subqueries
-- Common Table Expressions (CTEs)
-- Window Functions
-- CASE Statements
-- Views and KPI Analysis
+Practical SQL experience in turning **business questions into queries** and queries into **insights that support decisions**.
 
 ---
 
-## 📊 Key Business Insights
+<div align="center">
 
-The project aims to identify:
+### 👨‍💻 Hariharan K
+**Aspiring Data Analyst**
 
-- Revenue trends and sales performance.
-- High-performing products and categories.
-- Customer and dealer purchasing patterns.
-- Order completion and cancellation patterns.
-- Promotional effectiveness and return trends.
-- Regional and sales representative performance.
-- Business KPIs for decision-making.
+SQL • Data Analysis • PostgreSQL • Excel • Data Visualization
 
-*Actual findings and numerical results are documented in the Findings.md file.*
+[![GitHub](https://img.shields.io/badge/GitHub-harikannan2955-181717?style=flat-square&logo=github)](https://github.com/harikannan2955)
 
----
+⭐ *If you find this useful, explore the SQL modules and give it a star!*
 
-## 📁 Project Deliverables
-
-- SQL development scripts.
-- Final SQL analysis queries.
-- Business analysis findings.
-- KPI reporting queries.
-- Non-functional requirements documentation.
-
----
-
-## 🚀 Project Outcome
-
-This project demonstrates practical SQL skills and the ability to perform structured business analysis using real-world analytical requirements.
-
-It provides experience in translating business questions into SQL queries and extracting meaningful insights to support business decisions.
-
----
-
-## 👨‍💻 Author
-
-**Hariharan K**
-
-Aspiring Data Analyst
-
-**Skills:** SQL | Data Analysis | PostgreSQL | Excel | Data Visualization
-
-**GitHub:** https://github.com/harikannan2955
-
----
-
-⭐ If you find this project useful, feel free to explore the repository and its SQL analysis modules.
+</div>
