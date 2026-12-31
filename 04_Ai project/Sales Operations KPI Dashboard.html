@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sales Operations KPI Dashboard</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f5f6f8;--card:#fff;--tx:#1b2430;--mut:#6b7686;--bd:#e2e6ec;--c1:#2563eb;--c2:#0d9488;--c3:#f59e0b;--c4:#e11d48;--c5:#7c3aed;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11161d;--card:#1a212b;--tx:#e8edf3;--mut:#93a0b1;--bd:#2a3340;--c1:#60a5fa;--c2:#2dd4bf;--c3:#fbbf24;--c4:#fb7185;--c5:#a78bfa;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#11161d;--card:#1a212b;--tx:#e8edf3;--mut:#93a0b1;--bd:#2a3340;--c1:#60a5fa;--c2:#2dd4bf;--c3:#fbbf24;--c4:#fb7185;--c5:#a78bfa;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:20px 20px 8px;max-width:1200px;margin:auto}
+h1{margin:0;font-size:22px}p.sub{margin:2px 0 0;color:var(--mut)}
+.note{margin:12px 0 0;padding:8px 12px;border:1px dashed var(--c3);border-radius:8px;color:var(--mut);font-size:12.5px}
+nav{display:flex;gap:6px;overflow-x:auto;max-width:1200px;margin:8px auto;padding:0 20px}
+nav button{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:7px 14px;border-radius:20px;cursor:pointer;white-space:nowrap;font:inherit}
+nav button.on{background:var(--c1);border-color:var(--c1);color:#fff}
+main{max-width:1200px;margin:auto;padding:8px 20px 40px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:12px}
+.kpi,.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}
+.kpi b{display:block;font-size:22px;margin-top:2px}.kpi span{color:var(--mut);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px}
+.card h3{margin:0 0 2px;font-size:14px}.card small{color:var(--mut);display:block;margin-bottom:8px}
+.cv{position:relative;height:250px}
+section{display:none}section.on{display:block}
+</style></head><body>
+<header><h1>Sales Operations KPI Dashboard</h1>
+<p class="sub">Modules FR1–FR6 mapped to the FR7 view layer</p>
+<div class="note">Illustrative sample data: the upload contained SQL but no result sets. To go live, replace the matching arrays in the <code>D</code> object (top of the script) with the output of each query or view.</div></header>
+<nav id="nav"></nav><main id="main"></main>
+<script>
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const C=()=>[css('--c1'),css('--c2'),css('--c3'),css('--c4'),css('--c5')];
+// ---- DATA: swap with query results (view names in comments) ----
+const months=[];for(let i=0;i<24;i++){const d=new Date(2024,i,1);months.push(d.toLocaleString('en',{month:'short'})+" '"+String(d.getFullYear()).slice(2))}
+const rev=months.map((_,i)=>Math.round(820+i*14+90*Math.sin(i/1.9)+(i%12>9?120:0)));// vw_monthly_sales_performence ($K)
+const D={
+ months,rev,
+ mom:rev.map((v,i)=>i?+((v-rev[i-1])*100/rev[i-1]).toFixed(1):0),
+ cancel:months.map((_,i)=>+(6+2*Math.sin(i/2.5)+i*.03).toFixed(1)),
+ discount:months.map((_,i)=>+(8.5+1.2*Math.cos(i/3)).toFixed(1)),
+ channels:['Retail','Online','Dealer'],aov:[412,368,2140],vol:[5200,6100,1450],
+ regions:['South','West','North','East','Central'],
+ regRev:{Retail:[820,760,610,540,380],Online:[690,720,520,470,310],Dealer:[1250,1080,940,760,520]},
+ funnel:[['Total orders',100],['Confirmed',93.4],['Shipped',88.1],['Delivered',84.7],['Cancelled',6.6]],
+ shipDays:[2.1,1.6,3.4],delDays:[5.2,4.1,7.8],delayed:[6.2,4.8,9.1],returned:[3.1,2.7,1.9],
+ rfm:{labels:['Champion','Loyal','Intermediate','Risk','Lost'],v:[18,27,31,16,8]},// vw_customer_segments
+ clv:[4820,2960,1340,870,310],
+ cohort:[100,46,38,33,29,27,25,24,22,21,20,19],
+ tiers:['Platinum','Gold','Silver','Bronze'],credit:[500,250,120,60],drev:[410,172,66,24],// vw_dealers_performance ($K)
+ acq:['Referral','Search','Social','Email','Walk-in'],rpc:[1480,1210,940,880,760],
+ pareto:Array.from({length:20},(_,i)=>+(100*(1-Math.exp(-(i+1)/6.2))).toFixed(1)),// vw_product_performance
+ cats:['Brakes','Engine','Suspension','Electrical','Filters','Body'],catRev:[1840,2310,1520,1180,760,940],catMargin:[34.2,29.8,31.5,38.1,41.7,26.4],
+ oem:{labels:['OEM','Non-OEM'],margin:[27.9,36.4],rev:[5100,3450]},
+ promo:{labels:['Promoted','Not promoted'],gross:[690,560],net:[598,560],vol:[8400,12900]},
+ retCat:[5.1,3.8,6.4,8.9,2.1,4.7],
+ reasons:['Wrong fitment','Defective','Damaged in transit','Changed mind','Late delivery'],reasonN:[412,286,174,131,63],
+ reps:['A. Kumar','S. Iyer','R. Menon','P. Nair','D. Rao','M. Das','K. Pillai','L. Shah','V. Reddy','N. Bose'],repRev:[1320,1245,1190,1105,1040,990,925,880,840,790],
+ wh:['Chennai','Mumbai','Delhi','Pune','Kolkata','Hyderabad'],util:[88,82,79,71,64,58],whRet:[3.2,4.1,5.0,3.6,6.3,4.4],
+ regAov:[['South',920],['West',880],['North',810]]
+};
+// ---- helpers ----
+const K=(l,v)=>`<div class="kpi"><span>${l}</span><b>${v}</b></div>`;
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const charts=[];let n=0;
+function card(t,s){const id='c'+(n++);return {id,html:`<div class="card"><h3>${t}</h3><small>${s}</small><div class="cv"><canvas id="${id}"></canvas></div></div>`}}
+const defs=[];
+function mk(t,s,cfg){const c=card(t,s);defs.push([c.id,cfg]);return c.html}
+const ds=(label,data,i,extra={})=>({label,data,backgroundColor:()=>C()[i],borderColor:()=>C()[i],...extra});
+const dsm=(label,data,extra={})=>({label,data,backgroundColor:()=>C(),borderColor:()=>C(),...extra});
+const tabs={
+'Revenue (FR1)':()=>`<div class="kpis">${K('Delivered revenue (24m)','$'+(sum(D.rev)/1000).toFixed(1)+'M')}${K('Latest month','$'+D.rev[23]+'K')}${K('Latest MoM',D.mom[23]+'%')}${K('Avg cancellation',(sum(D.cancel)/24).toFixed(1)+'%')}</div><div class="grid">`+
+ mk('Monthly revenue ($K)','Delivered orders, by month',{type:'line',data:{labels:D.months,datasets:[ds('Revenue',D.rev,0,{tension:.3,pointRadius:2})]}})+
+ mk('MoM growth (%)','Month-over-month change',{type:'bar',data:{labels:D.months,datasets:[ds('MoM %',D.mom,1)]}})+
+ mk('Average order value ($)','By channel',{type:'bar',data:{labels:D.channels,datasets:[dsm('AOV',D.aov)]}})+
+ mk('Revenue by region and channel ($K)','Dealer region or retail customer region',{type:'bar',data:{labels:D.regions,datasets:Object.keys(D.regRev).map((k,i)=>ds(k,D.regRev[k],i))},options:{scales:{x:{stacked:true},y:{stacked:true}}}})+
+ mk('Cancellation and discount rate (%)','Share of booked value and of gross',{type:'line',data:{labels:D.months,datasets:[ds('Cancelled %',D.cancel,3,{tension:.3,pointRadius:1}),ds('Discount %',D.discount,2,{tension:.3,pointRadius:1})]}})+'</div>',
+'Channels & Funnel (FR2)':()=>`<div class="kpis">${K('Conversion rate',D.funnel[1][1]+'%')}${K('Delivered',D.funnel[3][1]+'%')}${K('Cancelled',D.funnel[4][1]+'%')}${K('Fastest to ship','Online · '+D.shipDays[1]+'d')}</div><div class="grid">`+
+ mk('Order-status funnel (%)','Share of all orders reaching each stage',{type:'bar',data:{labels:D.funnel.map(f=>f[0]),datasets:[dsm('% of orders',D.funnel.map(f=>f[1]))]},options:{indexAxis:'y'}})+
+ mk('Cycle time (days)','Average order-to-ship and order-to-delivery',{type:'bar',data:{labels:D.channels,datasets:[ds('To ship',D.shipDays,0),ds('To deliver',D.delDays,1)]}})+
+ mk('Shipment exceptions (%)','Delayed and returned shipments',{type:'bar',data:{labels:D.channels,datasets:[ds('Delayed',D.delayed,2),ds('Returned',D.returned,3)]}})+'</div>',
+'Customers & Dealers (FR3)':()=>`<div class="kpis">${K('Champions','18%')}${K('Top acquisition channel',D.acq[0])}${K('Month-3 retention',D.cohort[3]+'%')}${K('Platinum credit use',(D.drev[0]*100/D.credit[0]).toFixed(0)+'%')}</div><div class="grid">`+
+ mk('RFM segments (top decile)','Share of customers',{type:'doughnut',data:{labels:D.rfm.labels,datasets:[dsm('%',D.rfm.v)]},options:{scales:{x:{display:false},y:{display:false}}}})+
+ mk('Average CLV by segment ($)','Approximate customer lifetime value',{type:'bar',data:{labels:D.rfm.labels,datasets:[dsm('CLV',D.clv)]}})+
+ mk('Cohort retention (%)','Average share still ordering N months after signup',{type:'line',data:{labels:D.cohort.map((_,i)=>'M'+i),datasets:[ds('Retained %',D.cohort,1,{tension:.3})]}})+
+ mk('Dealer tiers ($K)','Average credit limit vs delivered revenue per dealer',{type:'bar',data:{labels:D.tiers,datasets:[ds('Credit limit',D.credit,4),ds('Revenue',D.drev,0)]}})+
+ mk('Revenue per customer by acquisition channel ($)','Delivered revenue ÷ customers',{type:'bar',data:{labels:D.acq,datasets:[dsm('$ / customer',D.rpc)]},options:{indexAxis:'y'}})+'</div>',
+'Products (FR4)':()=>`<div class="kpis">${K('Parts for 80% of revenue','≈ 10 of 20 shown')}${K('Best margin','Filters · 41.7%')}${K('OEM margin',D.oem.margin[0]+'%')}${K('Non-OEM margin',D.oem.margin[1]+'%')}</div><div class="grid">`+
+ mk('Pareto: cumulative revenue (%)','Parts ranked by revenue (top 20 shown)',{type:'line',data:{labels:D.pareto.map((_,i)=>'#'+(i+1)),datasets:[ds('Cumulative %',D.pareto,0,{tension:.3,pointRadius:2})]}})+
+ mk('Category revenue ($K) and margin (%)','Parent categories',{type:'bar',data:{labels:D.cats,datasets:[ds('Revenue $K',D.catRev,0),ds('Margin %',D.catMargin,2,{type:'line',yAxisID:'y1'})]},options:{scales:{y1:{position:'right',grid:{drawOnChartArea:false}}}}})+
+ mk('OEM vs non-OEM','Revenue ($K) and margin (%)',{type:'bar',data:{labels:D.oem.labels,datasets:[ds('Revenue $K',D.oem.rev,0),ds('Margin %',D.oem.margin,1,{yAxisID:'y1'})]},options:{scales:{y1:{position:'right',grid:{drawOnChartArea:false}}}}})+'</div>',
+'Promos & Returns (FR5)':()=>`<div class="kpis">${K('Promo avg net order','$'+D.promo.net[0])}${K('Non-promo avg order','$'+D.promo.net[1])}${K('Highest return rate','Electrical · 8.9%')}${K('Top reason',D.reasons[0])}</div><div class="grid">`+
+ mk('Promoted vs not ($ per order)','Gross and net of discount',{type:'bar',data:{labels:D.promo.labels,datasets:[ds('Gross',D.promo.gross,0),ds('Net',D.promo.net,1)]}})+
+ mk('Return rate by category (%)','Approved or refunded returns',{type:'bar',data:{labels:D.cats,datasets:[dsm('Return rate',D.retCat)]}})+
+ mk('Return reasons','Count of returns',{type:'bar',data:{labels:D.reasons,datasets:[dsm('Returns',D.reasonN)]},options:{indexAxis:'y'}})+'</div>',
+'Reps & Warehouses (FR6)':()=>`<div class="kpis">${K('Top rep',D.reps[0])}${K('Top region by AOV',D.regAov[0][0])}${K('Most utilised',D.wh[0]+' · '+D.util[0]+'%')}${K('Highest return rate',D.wh[4]+' · '+D.whRet[4]+'%')}</div><div class="grid">`+
+ mk('Top 10 sales reps ($K)','Delivered revenue',{type:'bar',data:{labels:D.reps,datasets:[ds('Revenue',D.repRev,0)]},options:{indexAxis:'y'}})+
+ mk('Top 3 regions by AOV ($)','Delivered orders by warehouse region',{type:'bar',data:{labels:D.regAov.map(r=>r[0]),datasets:[dsm('AOV',D.regAov.map(r=>r[1]))]}})+
+ mk('Warehouse utilisation (%)','Delivered orders ÷ capacity',{type:'bar',data:{labels:D.wh,datasets:[ds('Utilisation',D.util,1)]}})+
+ mk('Warehouse return rate (%)','Returns on delivered orders',{type:'bar',data:{labels:D.wh,datasets:[ds('Return rate',D.whRet,3)]}})+'</div>'
+};
+function show(name){
+ charts.splice(0).forEach(c=>c.destroy());defs.length=0;n=0;
+ document.getElementById('main').innerHTML=tabs[name]();
+ [...document.querySelectorAll('nav button')].forEach(b=>b.classList.toggle('on',b.textContent===name));
+ Chart.defaults.color=css('--mut');Chart.defaults.borderColor=css('--bd');Chart.defaults.maintainAspectRatio=false;
+ defs.forEach(([id,cfg])=>charts.push(new Chart(document.getElementById(id),{...cfg,options:{plugins:{legend:{display:cfg.data.datasets.length>1||cfg.type==='doughnut'}},...cfg.options}})));
+ location.hash=encodeURIComponent(name).slice(0,0);
+}
+const nav=document.getElementById('nav');
+Object.keys(tabs).forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>show(k);nav.appendChild(b)});
+show(Object.keys(tabs)[0]);
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>show(document.querySelector('nav .on').textContent));
+</script></body></html>

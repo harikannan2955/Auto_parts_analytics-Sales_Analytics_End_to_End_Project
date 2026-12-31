@@ -1,0 +1,4 @@
+"channel","avg_shipping_cycle","median_shipping_cycle","avg_delivery_cycle","median_delivery_cycle"
+DEALER,2.00,2.0,8.00,8.0
+ONLINE,2.00,2.0,8.02,8.0
+RETAIL,2.00,2.0,8.00,8.0

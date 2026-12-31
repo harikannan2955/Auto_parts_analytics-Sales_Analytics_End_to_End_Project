@@ -1,0 +1,16 @@
+"reason","channel","total_reason"
+Duplicate order,DEALER,2741
+Damaged in transit,DEALER,2726
+Wrong item shipped,DEALER,2721
+Defective part,DEALER,2645
+Customer changed mind,DEALER,2638
+Duplicate order,RETAIL,1202
+Defective part,RETAIL,1166
+Damaged in transit,RETAIL,1160
+Wrong item shipped,RETAIL,1125
+Customer changed mind,RETAIL,1099
+Wrong item shipped,ONLINE,728
+Duplicate order,ONLINE,720
+Defective part,ONLINE,701
+Customer changed mind,ONLINE,660
+Damaged in transit,ONLINE,658

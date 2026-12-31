@@ -1,0 +1,4 @@
+"channel","total_orders","converted_orders","convertion_rate","cancelled_orders","cancelled_rate"
+DEALER,359732,334386,92.95,10891,3.03
+ONLINE,89942,83571,92.92,2753,3.06
+RETAIL,150326,139755,92.97,4425,2.94

@@ -1,0 +1,16 @@
+"warehouse_id","warehouse_name","capacity_units","total_orders","utilization_rate","rank"
+5,North Africa Distribution Center 5,6279,47861,762.24,1
+14,Middle East Distribution Center 14,7972,27412,343.85,2
+11,Western Europe Distribution Center 11,14068,26847,190.84,3
+10,Southeast Asia Distribution Center 10,18687,30748,164.54,4
+9,Latin America Distribution Center 9,29017,43211,148.92,5
+1,Sub-Saharan Africa Distribution Center 1,41851,48428,115.72,6
+13,Oceania Distribution Center 13,47794,45943,96.13,7
+15,Western Europe Distribution Center 15,30294,27059,89.32,8
+6,South Asia Distribution Center 6,49882,43376,86.96,9
+2,Southeast Asia Distribution Center 2,40822,30642,75.06,10
+3,East Asia Distribution Center 3,27857,16539,59.37,11
+8,Middle East Distribution Center 8,46753,27722,59.29,12
+12,East Asia Distribution Center 12,34829,16634,47.76,13
+7,East Asia Distribution Center 7,41088,16308,39.69,14
+4,East Asia Distribution Center 4,49791,16349,32.84,15
